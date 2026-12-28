@@ -4,6 +4,7 @@
 - `npm install`
 - `npm run dev`：本機預覽
 - `npm run dev:lan`：同一個 Wi-Fi 的手機也能開（用終端機顯示的 Network 網址）
+- `npm run share`：打包後分享給同網路的人（埠 4173，只提供成品；公司網域需另開防火牆）
 - `npm run build && npm run verify`：用本機 Chrome 自動檢查並截圖到 `shots/`
 
 網址參數：`?time=day|dusk|night` 切換日夜、`?idle=3` 讓 Ella 3 秒就睡著。
