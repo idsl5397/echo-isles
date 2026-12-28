@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#252C50" />
+    <title>Echo Isles｜迴音群島</title>
+    <link rel="icon" href="data:," />
+    <!-- 只預先載入第一幕需要的圖 -->
+    <link rel="preload" as="image" href="img/island.webp" />
+    <link rel="preload" as="image" href="img/ella-squat.webp" />
+    <link rel="preload" as="image" href="img/cloud-front.webp" />
+  </head>
+  <body>
+    <main id="stage">
+      <h1 class="sr-only">Echo Isles 迴音群島</h1>
+
+      <!-- 第 3 幕：屋外 -->
+      <section id="cottage" class="scene" aria-label="迴音小屋門外">
+        <div class="layer far" aria-hidden="true">
+          <div class="stars"></div>
+          <img class="islet islet-a" src="img/islet.webp" alt="" />
+          <img class="islet islet-b" src="img/islet.webp" alt="" />
+        </div>
+        <div class="layer mid" aria-hidden="true">
+          <div class="cloud cloud-back"><img src="img/cloud-back.webp" alt="" /></div>
+          <div class="cloud cloud-mid"><img src="img/cloud-front.webp" alt="" /></div>
+        </div>
+        <div class="layer camera">
+          <div class="diorama island">
+            <img class="base" src="img/island.webp" alt="漂浮在雲海上的小木屋，屋頂有收音天線" />
+            <button class="hot path" data-act="steps" aria-label="石板路：聽腳步聲"></button>
+            <button class="hot pot" data-act="popcorn" aria-label="紅色小鍋：爆米花"><img src="img/pot.webp" alt="" /></button>
+            <img class="popcorn" src="img/popcorn.webp" alt="" />
+            <div class="ella outdoor">
+              <span class="shadow"></span>
+              <button class="body" data-act="hello" aria-label="和 Ella 說話"><img src="img/ella-squat.webp" alt="" /></button>
+              <button class="hot ear" data-act="ears" aria-label="Ella 的耳朵"></button>
+              <button class="hot tail" data-act="stare" aria-label="Ella 的尾巴"></button>
+            </div>
+          </div>
+        </div>
+        <div class="layer near" aria-hidden="true">
+          <div class="cloud cloud-near"><img src="img/cloud-front.webp" alt="" /></div>
+        </div>
+        <header class="hero">
+          <p class="hero-title">Echo Isles</p>
+          <p class="hero-tag"></p>
+          <p class="hero-hint"></p>
+        </header>
+      </section>
+
+      <!-- 第 4 幕：屋內（圖片捲到附近才載入） -->
+      <section id="room" class="scene" aria-label="小屋裡面">
+        <div class="layer camera">
+          <div class="diorama house">
+            <img class="base" data-src="img/room.webp" alt="小屋內部：書桌、咖啡機、相框、書架、床和冰箱" />
+            <button class="hot desk" data-act="about" aria-label="書桌上的筆記：自我介紹"><i></i></button>
+            <button class="hot frame" data-act="photo" aria-label="牆上的相框：看照片"><i></i></button>
+            <button class="hot coffee" data-act="coffee" aria-label="咖啡機"><i></i></button>
+            <button class="fridge" data-act="fridge" aria-label="打開冰箱" aria-pressed="false">
+              <img class="closed" data-src="img/fridge-closed.webp" alt="" />
+              <img class="open" data-src="img/fridge-open.webp" alt="" />
+            </button>
+            <button class="note" data-act="research">研究紀錄</button>
+            <div class="ella indoor">
+              <span class="shadow"></span>
+              <button class="body" data-act="roomHello" aria-label="和 Ella 說話">
+                <img data-pose="wave" data-src="img/ella-wave.webp" alt="" />
+                <img data-pose="block" data-src="img/ella-block.webp" alt="" />
+                <img data-pose="sleep" data-src="img/ella-sleep.webp" alt="" />
+                <img data-pose="map" data-src="img/ella-map.webp" alt="" />
+              </button>
+              <span class="zzz" aria-hidden="true">z z z</span>
+            </div>
+          </div>
+        </div>
+        <p class="map-card"></p>
+      </section>
+
+      <div class="glow" aria-hidden="true"></div>
+
+      <div class="hud top">
+        <button class="pill" id="sound" aria-pressed="false"></button>
+        <button class="pill" id="atlas-open"></button>
+      </div>
+      <div class="hud bottom">
+        <p class="toast" role="status"></p>
+        <div class="dialog-box" hidden><p class="say" aria-live="polite"></p></div>
+        <div class="controls">
+          <nav class="dots" aria-label="場景導覽"></nav>
+          <button class="pill primary" id="next"></button>
+        </div>
+      </div>
+    </main>
+
+    <div id="scroll-space" aria-hidden="true"></div>
+
+    <dialog id="panel" aria-labelledby="panel-title">
+      <h2 id="panel-title"></h2>
+      <div id="panel-body"></div>
+      <form method="dialog"><button class="pill primary" id="panel-close"></button></form>
+    </dialog>
+
+    <div id="rotate" role="alert"><p></p></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

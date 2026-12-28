@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>iPhone 邊緣填色測試頁</title>
+    <style>
+      /* 實測得到的做法，不是官方規格：內層容器捲動＋sticky 舞台，上多畫 64px、下多畫 72px */
+      html, body { margin: 0; font: 15px/1.6 system-ui, sans-serif; }
+      body { height: calc(100lvh + 136px); }
+      #scroller { height: calc(100lvh + 136px); overflow-y: auto; }
+      #stage {
+        position: sticky; top: 0; height: calc(100lvh + 136px); overflow: hidden;
+        background: linear-gradient(#f2a341 0 64px, #252c50 64px, #91b497 calc(100% - 72px), #e0607e calc(100% - 72px));
+      }
+      #spacer { height: 300lvh; }
+      #info { position: absolute; left: 16px; right: 16px; top: 140px; padding: 14px; border-radius: 14px; background: #fff2e3; color: #44383f; }
+      #dot { position: absolute; width: 24px; height: 24px; margin: -12px; border-radius: 50%; background: #fff; border: 3px solid #44383f; display: none; }
+      .edge { position: absolute; left: 0; right: 0; text-align: center; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="scroller">
+      <div id="stage">
+        <div class="edge" style="top: 20px">橘色：上方多畫的 64px</div>
+        <div id="info">
+          <b>請用 iPhone Safari 確認：</b><br />
+          1. 狀態列（時間那一排）是不是橘色延伸或舞台顏色，而不是白色或黑色。<br />
+          2. 網址列底下是不是粉紅或綠色。<br />
+          3. 上下滑動後，1 和 2 還成立嗎？<br />
+          4. 點任意處，白點是否剛好出現在手指位置。<br />
+          <span id="read"></span>
+        </div>
+        <div id="dot"></div>
+        <div class="edge" style="bottom: 24px">粉紅：下方多畫的 72px</div>
+      </div>
+      <div id="spacer"></div>
+    </div>
+    <script>
+      addEventListener('load', () => scrollTo(0, 64));
+      const stage = document.getElementById('stage');
+      const dot = document.getElementById('dot');
+      stage.addEventListener('pointerdown', (e) => {
+        const r = stage.getBoundingClientRect(); // 舞台位移後用它補偏移
+        dot.style.display = 'block';
+        dot.style.left = e.clientX - r.left + 'px';
+        dot.style.top = e.clientY - r.top + 'px';
+        document.getElementById('read').textContent = '舞台偏移 ' + Math.round(r.top) + 'px、外層捲動 ' + Math.round(scrollY) + 'px';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "echo-isles",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:lan": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "images": "python tools/build_images.py",
+    "verify": "node tools/verify.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^6.0.0",
+    "@fontsource/huninn": "^6.0.0",
+    "@fontsource/noto-sans-tc": "^6.0.0",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

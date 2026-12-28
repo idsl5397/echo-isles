@@ -1,0 +1,202 @@
+:root {
+  --teal: #24525a;
+  --amber: #f2a341;
+  --lilac: #b9a1b7;
+  --cream: #fff2e3;
+  --ink: #44383f;
+  --sage: #91b497;
+  --sky: #a8d8df;
+  --night: #252c50;
+  /* 底部控制項讓開手機網址列 */
+  --bar: calc(100lvh - 100svh);
+  font-family: 'Noto Sans TC', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--night);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; touch-action: manipulation; }
+button, .pill { font: inherit; color: inherit; touch-action: manipulation; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#stage {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#stage img { display: block; pointer-events: none; -webkit-user-drag: none; }
+
+.scene, .layer { position: absolute; inset: 0; }
+.layer { pointer-events: none; }
+.scene button { pointer-events: auto; }
+
+/* ---------- 天空與日夜 ---------- */
+#cottage { background: linear-gradient(#252c50, #7a6096 70%); }
+html[data-time='day'] #cottage { background: linear-gradient(#7fbfd0, #a8d8df 45%, #fff2e3); }
+html[data-time='night'] #cottage { background: linear-gradient(#141833, #252c50 45%, #4a4470); }
+html[data-time='night'] .island img, html[data-time='night'] .mid, html[data-time='night'] .near { filter: brightness(0.82) saturate(0.9); }
+.stars {
+  position: absolute; inset: 0 0 55% 0; display: none;
+  background-image: radial-gradient(1.5px 1.5px at 12% 30%, #fff 99%, transparent), radial-gradient(1px 1px at 34% 12%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 58% 44%, #fff 99%, transparent), radial-gradient(1px 1px at 71% 20%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 89% 52%, #fff 99%, transparent), radial-gradient(1px 1px at 46% 72%, #fff 99%, transparent);
+  background-size: 420px 300px;
+}
+html[data-time='night'] .stars { display: block; }
+
+.islet { position: absolute; width: max(9vw, 72px); animation: float 7s ease-in-out infinite; }
+.islet-a { left: 9%; top: 12%; }
+.islet-b { right: 8%; top: 20%; width: max(6vw, 48px); animation-delay: -3s; }
+
+.cloud { position: absolute; left: 50%; width: max(112vw, 1100px); translate: -50% 0; }
+.cloud img { width: 100%; }
+.cloud::after { content: ''; position: absolute; top: calc(100% - 2px); left: 0; right: 0; height: 100vh; }
+.cloud-back { top: 46%; }
+.cloud-back::after { background: #c597c7; }
+.cloud-mid { top: 66%; }
+.cloud-mid::after, .cloud-near::after { background: var(--cream); }
+.cloud-near { top: 91%; width: max(135vw, 1300px); }
+
+/* ---------- 第 3 幕：浮島 ---------- */
+.diorama { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.island { width: min(66vw, 108vh); aspect-ratio: 1234 / 918; top: 59%; }
+.island .base { width: 100%; }
+.island > * { position: absolute; }
+.island .base { position: static; }
+
+.hot { border: 0; background: transparent; padding: 0; cursor: pointer; border-radius: 40%; min-width: 44px; min-height: 44px; }
+button:focus-visible { outline: 4px solid var(--amber); outline-offset: 3px; box-shadow: 0 0 0 7px var(--night); }
+
+.path { left: 17%; top: 62%; width: 19%; height: 18%; }
+.pot { left: 32.5%; bottom: 27%; width: 9%; }
+.pot img { width: 100%; }
+.popcorn { left: 36%; bottom: 36%; width: 3%; opacity: 0; }
+
+.ella { position: absolute; }
+.ella .body { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 30%; }
+.ella .body img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; }
+.ella .shadow { position: absolute; left: 16%; right: 22%; bottom: -2.5%; height: 11%; border-radius: 50%; }
+.outdoor { left: 42.5%; bottom: 27%; width: 23%; aspect-ratio: 1; }
+.outdoor .shadow { background: #708f74; }
+.outdoor .hot { position: absolute; }
+.ear { left: 55%; top: 2%; width: 28%; height: 27%; }
+.tail { left: 76%; top: 42%; width: 25%; height: 40%; }
+
+.hero { position: absolute; top: max(9%, 76px); left: 0; right: 0; text-align: center; color: var(--cream); pointer-events: none; padding: 0 16px; text-shadow: 0 2px 10px rgb(20 24 51 / 0.85); }
+.hero p { margin: 0 0 4px; }
+.hero-title { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(34px, 6vw, 68px); line-height: 1.05; }
+.hero-tag { font-family: 'Huninn', sans-serif; font-size: clamp(17px, 2.2vw, 24px); }
+.hero-hint { font-size: 14px; }
+html[data-time='day'] .hero { color: var(--night); text-shadow: 0 2px 10px rgb(255 242 227 / 0.9); }
+
+/* ---------- 第 4 幕：屋內 ---------- */
+#room { background: #252752; visibility: hidden; }
+.house { width: min(100vw, 175vh); aspect-ratio: 1672 / 941; }
+.house .base { width: 100%; }
+.house > * { position: absolute; }
+.house .base { position: static; }
+.hot i { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--amber); border: 3px solid var(--cream); box-shadow: 0 0 0 2px var(--ink); animation: pulse 2s ease-in-out infinite; }
+.desk { left: 17%; top: 61%; width: 16%; height: 16%; border-radius: 16px; }
+.frame { left: 20.5%; top: 29%; width: 15%; height: 20%; border-radius: 16px; }
+.coffee { left: 31.5%; top: 48%; width: 6.5%; height: 11%; border-radius: 12px; }
+
+.fridge { left: 63.4%; top: 37%; height: 43%; width: 14.2%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; }
+.fridge img { position: absolute; left: 0; top: 0; height: 100%; width: auto; max-width: none; }
+.fridge .open { opacity: 0; }
+.fridge[aria-pressed='true'] { width: 19.6%; }
+.fridge[aria-pressed='true'] .open { opacity: 1; }
+.fridge[aria-pressed='true'] .closed { opacity: 0; }
+.note { left: 64%; top: 28%; white-space: nowrap; min-height: 44px; padding: 8px 16px; border: 3px solid var(--ink); border-radius: 999px; background: var(--cream); font-family: 'Huninn', sans-serif; cursor: pointer; opacity: 0; visibility: hidden; }
+.note.show { opacity: 1; visibility: visible; }
+
+.indoor { left: 41%; bottom: 14%; width: 18%; height: 31%; transition: left 0.35s ease-out; }
+.indoor .body img { position: absolute; inset: 0; opacity: 0; }
+.indoor[data-pose='wave'] img[data-pose='wave'],
+.indoor[data-pose='block'] img[data-pose='block'],
+.indoor[data-pose='sleep'] img[data-pose='sleep'],
+.indoor[data-pose='map'] img[data-pose='map'] { opacity: 1; }
+.indoor[data-pose='block'] { left: 50%; }
+.indoor[data-pose='sleep'] { height: 24%; }
+.indoor .shadow { background: #9a5f52; }
+.zzz { position: absolute; right: 0; top: -12%; font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--night); opacity: 0; }
+.indoor[data-pose='sleep'] .zzz { opacity: 1; animation: float 2.4s ease-in-out infinite; }
+.map-card { position: absolute; left: 50%; top: 13%; translate: -50% 0; width: min(88vw, 420px); margin: 0; padding: 14px 20px; text-align: center; background: var(--cream); border: 3px solid var(--ink); border-radius: 18px; font-family: 'Huninn', sans-serif; opacity: 0; visibility: hidden; }
+
+/* ---------- HUD ---------- */
+.hud { position: absolute; z-index: 5; pointer-events: none; }
+.hud > *, .controls > * { pointer-events: auto; }
+.top { top: calc(10px + env(safe-area-inset-top)); right: 10px; display: flex; gap: 8px; }
+.bottom { left: 12px; right: 12px; bottom: calc(12px + var(--bar) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.pill { min-height: 44px; min-width: 44px; padding: 8px 18px; border: 3px solid var(--ink); border-radius: 999px; background: var(--cream); font-family: 'Huninn', sans-serif; cursor: pointer; }
+.pill.primary { background: var(--teal); color: var(--cream); }
+.dialog-box { width: min(100%, 560px); padding: 12px 18px; background: var(--cream); border: 3px solid var(--ink); border-radius: 18px; }
+.say { margin: 0; line-height: 1.7; -webkit-user-select: text; user-select: text; }
+.controls { display: flex; align-items: center; gap: 12px; pointer-events: none; }
+.dots { display: flex; background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; }
+.dots button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.dots button::before { content: ''; display: block; margin: auto; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); }
+.dots button[aria-current='step']::before { background: var(--teal); border-color: var(--teal); transform: scale(1.3); }
+.toast { margin: 0; width: max-content; max-width: 90vw; padding: 8px 18px; border-radius: 999px; background: var(--amber); border: 3px solid var(--ink); font-family: 'Huninn', sans-serif; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.toast.show { opacity: 1; }
+
+.glow { position: absolute; z-index: 4; left: 0; top: 0; width: 260px; height: 260px; margin: -130px; border-radius: 50%; background: radial-gradient(rgb(255 196 110 / 0.32), rgb(255 196 110 / 0) 68%); pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+
+/* ---------- 面板 ---------- */
+dialog { width: min(92vw, 480px); max-height: 82svh; padding: 22px; background: var(--cream); color: var(--ink); border: 4px solid var(--ink); border-radius: 22px; line-height: 1.7; }
+dialog::backdrop { background: rgb(37 44 80 / 0.7); }
+dialog h2 { margin: 0 0 12px; font-family: 'Huninn', sans-serif; font-weight: 400; color: var(--teal); }
+dialog img { max-width: 100%; border-radius: 12px; }
+dialog form { text-align: right; margin-top: 16px; }
+.atlas { list-style: none; margin: 0; padding: 0; }
+.atlas li { display: flex; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 2px dashed var(--lilac); }
+.atlas li > span:nth-child(2) { flex: 1; }
+.atlas small { display: block; }
+
+html.locked { overflow: hidden; }
+#rotate { position: fixed; z-index: 20; inset: 0; display: none; place-content: center; padding: 24px; text-align: center; background: var(--night); color: var(--cream); font-family: 'Huninn', sans-serif; font-size: 20px; }
+
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 500px) {
+  #rotate { display: grid; }
+}
+
+/* ---------- 手機直式 ---------- */
+@media (orientation: portrait) {
+  .island { width: 104vw; top: 52%; }
+  /* 房間放大，左右位置由捲動控制（main.ts 設定 --pan） */
+  .house { width: 175vw; top: 46%; translate: calc(-50% + var(--pan, 0px)) -50%; }
+  .cloud-back { top: 50%; }
+  .cloud-mid { top: 62%; }
+  .cloud-near { top: 80%; }
+  .islet-a { top: 27%; }
+  .islet-b { top: 31%; }
+  .map-card { top: 16%; }
+}
+@media (max-height: 640px) and (orientation: landscape) {
+  .hero { top: 58px; }
+  .hero-title { font-size: 34px; }
+  .hero-tag, .hero-hint { display: none; }
+  .house { width: min(100vw, 145vh); top: 45%; }
+  .dialog-box { padding: 6px 14px; }
+}
+
+@media (hover: hover) {
+  .pill:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .ella .body:hover img, .pot:hover img, .fridge:hover { filter: brightness(1.08); }
+  .hot:hover { background: rgb(255 242 227 / 0.18); }
+}
+
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes breathe { 50% { transform: scale(1.012, 0.985); } }
+@keyframes pulse { 50% { transform: scale(1.35); } }
+
+/* 離開畫面的場景停掉動畫 */
+.scene.off * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
