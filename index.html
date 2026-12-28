@@ -7,16 +7,57 @@
     <title>Echo Isles｜迴音群島</title>
     <link rel="icon" href="data:," />
     <!-- 只預先載入第一幕需要的圖 -->
-    <link rel="preload" as="image" href="img/island.webp" />
-    <link rel="preload" as="image" href="img/ella-squat.webp" />
-    <link rel="preload" as="image" href="img/cloud-front.webp" />
+    <link rel="preload" as="image" href="img/recorder.webp" />
   </head>
   <body>
     <main id="stage">
       <h1 class="sr-only">Echo Isles 迴音群島</h1>
 
+      <!-- 第 1 幕：黑暗中的錄音機 -->
+      <section id="intro" class="scene" aria-label="錄音機">
+        <div class="recorder" aria-hidden="true">
+          <img src="img/recorder.webp" alt="" />
+          <i class="rec"></i>
+        </div>
+        <p class="headphones"></p>
+        <div class="choices">
+          <button class="pill primary" data-act="withSound"></button>
+          <button class="pill" data-act="quiet"></button>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：飛越雲海 -->
+      <section id="flight" class="scene sky" aria-label="雲海上空">
+        <div class="layer far" aria-hidden="true">
+          <div class="stars"></div>
+          <img class="islet islet-a" src="img/islet.webp" alt="" />
+          <img class="islet islet-b" src="img/islet.webp" alt="" />
+        </div>
+        <div class="layer mid" aria-hidden="true">
+          <div class="cloud cloud-back"><img src="img/cloud-back.webp" alt="" /></div>
+          <div class="cloud cloud-mid"><img src="img/cloud-front.webp" alt="" /></div>
+        </div>
+        <div class="layer camera">
+          <img class="airship" src="img/airship.webp" alt="" />
+          <button class="critter wind" data-act="wind" aria-label="一陣風：聽風聲">
+            <svg viewBox="0 0 100 70" aria-hidden="true"><path d="M5 25H62a11 11 0 1 0-11-12M12 42H82a10 10 0 1 1-10 11M22 58H46" /></svg>
+          </button>
+          <button class="critter birds" data-act="birds" aria-label="飛過的小鳥：聽鳥鳴">
+            <svg viewBox="0 0 100 70" aria-hidden="true"><path d="M8 30q14-16 24 0q10-16 24 0M46 54q11-13 19 0q8-13 19 0M66 18q8-9 14 0q6-9 14 0" /></svg>
+          </button>
+        </div>
+        <div class="layer near" aria-hidden="true">
+          <div class="cloud cloud-near"><img src="img/cloud-front.webp" alt="" /></div>
+        </div>
+        <header class="hero">
+          <p class="hero-title">Echo Isles</p>
+          <p class="hero-tag"></p>
+          <p class="hero-hint"></p>
+        </header>
+      </section>
+
       <!-- 第 3 幕：屋外 -->
-      <section id="cottage" class="scene" aria-label="迴音小屋門外">
+      <section id="cottage" class="scene sky" aria-label="迴音小屋門外">
         <div class="layer far" aria-hidden="true">
           <div class="stars"></div>
           <img class="islet islet-a" src="img/islet.webp" alt="" />
@@ -43,11 +84,6 @@
         <div class="layer near" aria-hidden="true">
           <div class="cloud cloud-near"><img src="img/cloud-front.webp" alt="" /></div>
         </div>
-        <header class="hero">
-          <p class="hero-title">Echo Isles</p>
-          <p class="hero-tag"></p>
-          <p class="hero-hint"></p>
-        </header>
       </section>
 
       <!-- 第 4 幕：屋內（圖片捲到附近才載入） -->
@@ -75,7 +111,17 @@
             </div>
           </div>
         </div>
-        <p class="map-card"></p>
+      </section>
+
+      <!-- 第 5 幕：群島地圖 -->
+      <section id="isles" class="scene sky" aria-label="迴音群島地圖">
+        <div class="viewport"><div class="world"></div></div>
+        <div class="map-bar">
+          <p class="map-hint"></p>
+          <button class="pill primary" id="explore"></button>
+          <button class="pill" id="zoom-out">−</button>
+          <button class="pill" id="zoom-in">+</button>
+        </div>
       </section>
 
       <div class="glow" aria-hidden="true"></div>

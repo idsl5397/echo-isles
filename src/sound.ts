@@ -47,6 +47,11 @@ function noise(at: number, dur: number, freq: number, peak: number, type: Biquad
 }
 
 const recipes: Partial<Record<SoundId | 'fridge' | 'click', (t: number) => void>> = {
+  wind: (t) => {
+    noise(t, 1.8, 420, 0.3);
+    noise(t + 0.5, 1.4, 900, 0.12, 'bandpass');
+  },
+  birds: (t) => [0, 0.16, 0.5, 0.64, 0.78].forEach((d, i) => tone(t + d, 2400 + (i % 2) * 500, 3600, 0.09, 0.16)),
   popcorn: (t) => {
     noise(t + 0.25, 0.06, 2400, 0.5, 'bandpass');
     tone(t + 0.25, 260, 900, 0.09, 0.4);

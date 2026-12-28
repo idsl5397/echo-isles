@@ -50,3 +50,9 @@ pw, ph = props.width // 2, props.height // 2
 for name, (col, row) in {"islet": (0, 0), "pot": (1, 0), "popcorn": (0, 1)}.items():
     p = props.crop((col * pw, row * ph, (col + 1) * pw, (row + 1) * ph))
     save(p.crop(p.getbbox()), name, width=360)
+
+# 第 1、2、5 幕
+save(cut("recorder"), "recorder", width=720)
+save(cut("airship"), "airship", width=420)
+for n in ("gear", "forest", "star", "library", "lab", "post", "silent"):
+    save(cut(f"isle-{n}"), f"isle-{n}", width=480)

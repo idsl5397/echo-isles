@@ -11,7 +11,8 @@
 iPhone 邊緣填色測試頁：`/ios-test.html`（尚未套用到正式頁）。
 
 ## 改內容
-文字、連結、場景長度都在 `src/content.ts`。
+文字、連結、場景長度、群島位置與介紹都在 `src/content.ts`。
+世界觀原文在 `docs/世界觀設定.md`。
 
 ## 素材
 - 圖：依角色設定圖，用 Codex（gpt-image）生成。原圖在 `art/source`，去背後在 `art/cut`。

@@ -5,10 +5,13 @@
 
 /** 捲動時間軸：length 以「一個螢幕高」為單位，起點由順序自動累加 */
 export const scenes = [
+  { id: 'intro', label: '錄音機', length: 1 },
+  { id: 'flight', label: '飛越雲海', length: 1.5 },
   { id: 'cottage', label: '迴音小屋門外', length: 2 },
   { id: 'door', label: '走進屋內', length: 1, hidden: true },
   { id: 'room', label: '小屋裡面', length: 3 },
   { id: 'map', label: '攤開地圖', length: 1.5 },
+  { id: 'isles', label: '迴音群島地圖', length: 1.5 },
 ] as const;
 
 export type SceneId = (typeof scenes)[number]['id'];
@@ -17,8 +20,8 @@ export type SceneId = (typeof scenes)[number]['id'];
 export const idleSeconds = 30;
 
 export const sounds = [
-  { id: 'wind', no: '001', name: '風吹過雲海', rarity: 1, hint: '在前面的路上（製作中）' },
-  { id: 'birds', no: '002', name: '清晨的第一聲鳥鳴', rarity: 1, hint: '在前面的路上（製作中）' },
+  { id: 'wind', no: '001', name: '風吹過雲海', rarity: 1, hint: '雲海上空那一陣風' },
+  { id: 'birds', no: '002', name: '清晨的第一聲鳥鳴', rarity: 1, hint: '雲海上空飛過的小鳥' },
   { id: 'steps', no: '003', name: 'Ella 的腳步聲', rarity: 1, hint: '屋外的石板路' },
   { id: 'coffee', no: '004', name: '咖啡機運作的聲音', rarity: 2, hint: '屋裡的書桌上' },
   { id: 'popcorn', no: '006', name: '爆米花誕生的瞬間', rarity: 3, hint: '屋外的紅色小鍋' },
@@ -27,7 +30,24 @@ export const sounds = [
 
 export type SoundId = (typeof sounds)[number]['id'];
 
+/** 第 1 幕：按下錄音機後依序出現的台詞 */
+export const opening = ['喀噠。', '喂？喂喂？', '聽得見嗎？', '啊……原來已經開始錄了。'];
+
+/** 第 5 幕的 8 座島。x、y 是在地圖上的位置（百分比）；改位置、名字、介紹都在這裡 */
+export const isles = [
+  { id: 'cottage', name: '迴音小屋', role: '個人介紹', img: 'island', x: 50, y: 49, teaser: '' },
+  { id: 'gear', name: '齒輪工坊', role: '軟體開發與作品集', img: 'isle-gear', x: 21, y: 30, teaser: '齒輪還在裝配中。地板上好像有一隻 Bug。' },
+  { id: 'forest', name: '低語森林', role: '生活、想法與創作', img: 'isle-forest', x: 79, y: 28, teaser: '樹上的葉子還沒長出文章。' },
+  { id: 'star', name: '星塵研究所', role: 'AI 與研究', img: 'isle-star', x: 50, y: 14, teaser: '理論上應該是這樣。但模型好像有自己的想法。' },
+  { id: 'library', name: '記憶圖書館', role: '經歷與學習歷程', img: 'isle-library', x: 17, y: 62, teaser: '書還在上架。' },
+  { id: 'lab', name: '不可思議實驗場', role: '奇怪的實驗與小遊戲', img: 'isle-lab', x: 82, y: 60, teaser: '研究編號 0007：蹲得越低，腳就越痠。其他研究進行中。' },
+  { id: 'post', name: '雲端郵局', role: '聯絡方式', img: 'isle-post', x: 34, y: 83, teaser: '' },
+  { id: 'silent', name: '無聲之島', role: '？？？', img: 'isle-silent', x: 70, y: 85, teaser: '這裡什麼聲音都沒有。也許收集更多聲音之後……' },
+] as const;
+
 export const lines = {
+  wind: ['呼——這陣風是從很遠的島吹來的。'],
+  birds: ['啾啾。清晨的第一聲，搶到了。'],
   hello: [
     '嗨！我是 Ella，一名聲音地圖師。',
     '我正在收集這個世界上，所有值得被記住的聲音。',
@@ -78,6 +98,15 @@ export const ui = {
   title: 'Echo Isles｜迴音群島',
   tagline: '每個聲音，都有自己的地址。',
   scrollHint: '往下捲動，走進小屋',
+  headphones: '請戴上耳機，這個世界有些事情需要用聽的。',
+  withSound: '開啟聲音',
+  quiet: '安靜探索',
+  explore: '開始探索',
+  leave: '返回故事',
+  zoomIn: '放大',
+  zoomOut: '縮小',
+  mapHint: '拖曳移動，雙指或滾輪縮放',
+  unexplored: '尚未探索',
   next: '下一幕',
   restart: '回到開頭',
   soundOn: '聲音：開',
@@ -85,6 +114,5 @@ export const ui = {
   atlas: '聲音圖鑑',
   close: '關閉',
   collected: '收進圖鑑：',
-  mapCard: '群島地圖還在繪製中。下一版會在這裡打開 8 座島。',
   rotate: '請把手機轉直，故事會停在原本的地方等你。',
 };

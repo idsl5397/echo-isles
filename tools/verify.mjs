@@ -25,8 +25,9 @@ for (const [name, options] of Object.entries(profiles)) {
   await page.goto(url + '?time=dusk', { waitUntil: 'networkidle' });
   const wait = (ms = 900) => page.waitForTimeout(ms);
   const shot = (s) => page.screenshot({ path: `shots/${name}-${s}.png` });
+  // 傳入的數字以第 3 幕開頭為 0；前面兩幕共 2.5 個螢幕高
   const at = async (units) => {
-    await page.evaluate((u) => window.scrollTo(0, u * document.querySelector('#stage').clientHeight), units);
+    await page.evaluate((u) => window.scrollTo(0, (u + 2.5) * document.querySelector('#stage').clientHeight), units);
     await wait(1100);
   };
   const tap = async (selector, expect) => {
@@ -42,6 +43,15 @@ for (const [name, options] of Object.entries(profiles)) {
   const open = `document.querySelector('#panel').open`;
 
   await wait();
+  await shot('0-intro');
+  await tap('[data-act=quiet]', `document.querySelector('#intro').classList.contains('recording')`);
+  await wait(6500);
+  const after = await page.getAttribute('.dots [aria-current]', 'data-id');
+  if (after !== 'flight') failures.push(`${name} 開場台詞後應到 flight，實際 ${after}`);
+  await shot('0-flight');
+  await tap('.wind', said);
+  await tap('.birds', said);
+  await at(0.05);
   await shot('1-cottage');
   for (const s of ['.outdoor .body', '.ear', '.tail', '.pot', '.path']) await tap(s, said);
   await wait(400);
@@ -64,17 +74,38 @@ for (const [name, options] of Object.entries(profiles)) {
   await tap('.fridge', `document.querySelector('.fridge').getAttribute('aria-pressed') === 'false'`);
   await tap('.note', open);
   await tap('#panel-close', `!${open}`);
-  await at(7.4);
+  await at(6.9);
   await shot('6-map');
+  await at(8.6);
+  await shot('8-isles');
+  await tap('.isle-gear', open);
+  await tap('#panel-close', `!${open}`);
+  await tap('.isle-post', open);
+  await tap('#panel-close', `!${open}`);
+  await tap('#explore', `document.querySelector('#stage').classList.contains('exploring')`);
+  const where = () => page.evaluate(() => document.querySelector('.world').style.transform);
+  await tap('#zoom-in', null);
+  await tap('#zoom-in', null);
+  const zoomed = await where();
+  const box = await page.locator('.isle-cottage').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x - 60, box.y - 40, { steps: 8 });
+  await page.mouse.up();
+  await wait(300);
+  if ((await where()) === zoomed) failures.push(`${name} 地圖拖不動`);
+  if (await page.evaluate(() => document.querySelector('#panel').open)) failures.push(`${name} 拖曳後誤開面板`);
+  await shot('9-explore');
+  await tap('#explore', `!document.querySelector('#stage').classList.contains('exploring')`);
   await tap('#atlas-open', open);
   await shot('7-atlas');
   const got = await page.locator('.atlas button').count();
-  if (got !== 3) failures.push(`${name} 圖鑑應有 3 個聲音（腳步、爆米花、咖啡），實際 ${got}`);
+  if (got !== 5) failures.push(`${name} 圖鑑應有 5 個聲音（風、鳥、腳步、爆米花、咖啡），實際 ${got}`);
   await tap('#panel-close', `!${open}`);
   await tap('#next', null);
   await wait(2500);
   if ((await page.evaluate(() => scrollY)) > 20) failures.push(`${name} 「回到開頭」沒有回到頂端`);
-  for (const id of ['room', 'map', 'cottage']) {
+  for (const id of ['room', 'isles', 'flight', 'map', 'cottage', 'intro']) {
     await tap(`.dots [data-id=${id}]`, null);
     await wait(2200);
     const now = await page.getAttribute('.dots [aria-current]', 'data-id');
@@ -106,7 +137,7 @@ for (const [name, options] of Object.entries(profiles)) {
   console.log('Tab 順序：', focused.join(' → '));
   if (focused.includes('ROOM')) failures.push('看不到的屋內按鈕被 Tab 選到');
   await page.screenshot({ path: 'shots/night.png' });
-  await page.evaluate(() => window.scrollTo(0, 3.4 * document.querySelector('#stage').clientHeight));
+  await page.evaluate(() => window.scrollTo(0, 5.9 * document.querySelector('#stage').clientHeight));
   await page.waitForTimeout(4500);
   await page.screenshot({ path: 'shots/sleep.png' });
   if ((await page.getAttribute('.indoor', 'data-pose')) !== 'sleep') failures.push('閒置後沒有睡著');
@@ -120,7 +151,7 @@ for (const [name, options] of Object.entries(profiles)) {
 const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 const page = await context.newPage();
 await page.goto(url, { waitUntil: 'networkidle' });
-await page.evaluate(() => window.scrollTo(0, 3.4 * document.querySelector('#stage').clientHeight));
+await page.evaluate(() => window.scrollTo(0, 5.9 * document.querySelector('#stage').clientHeight));
 await page.waitForTimeout(1200);
 await page.setViewportSize({ width: 844, height: 390 });
 await page.waitForTimeout(800);
