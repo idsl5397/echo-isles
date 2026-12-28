@@ -1,21 +1,28 @@
-"""綠幕去背：python tools/cutout.py <來源> <輸出 png>"""
+"""色鍵去背：python tools/cutout.py <來源> <輸出 png> [green|magenta]"""
 import sys
 
 import numpy as np
 from PIL import Image
 
 src, dst = sys.argv[1], sys.argv[2]
+key = sys.argv[3] if len(sys.argv) > 3 else "green"
 rgb = np.asarray(Image.open(src).convert("RGB")).astype(np.float32)
 r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
 
-# 綠色超出紅藍越多就越透明；深色外框與石油青外套的超出值 <= 0，不受影響
-excess = g - np.maximum(r, b)
-alpha = np.clip((140.0 - excess) / 120.0, 0.0, 1.0)
+# excess = 背景色超出其他色版的量。40 以下視為完全不透明，
+# 場景裡的草綠 (約 29) 與丁香紫 (約 22) 才不會變半透明
+excess = g - np.maximum(r, b) if key == "green" else np.minimum(r, b) - g
+alpha = np.clip((170.0 - excess) / 130.0, 0.0, 1.0)
 
-# 去除邊緣綠色反光
-rgb[..., 1] = np.where(excess > 0, np.maximum(r, b), g)
+# 只清半透明邊緣的反光，不動實心區域的顏色
+spill = np.where(alpha < 0.98, np.clip(excess, 0, None), 0)
+if key == "green":
+    rgb[..., 1] -= spill
+else:
+    rgb[..., 0] -= spill
+    rgb[..., 2] -= spill
 
-out = Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), "RGBA")
+out = Image.fromarray(np.dstack([rgb.clip(0, 255), alpha * 255]).astype(np.uint8), "RGBA")
 out = out.crop(out.getchannel("A").point(lambda a: 255 if a > 16 else 0).getbbox())
 out.save(dst)
 print(dst, out.size)
